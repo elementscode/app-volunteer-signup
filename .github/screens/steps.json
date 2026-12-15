@@ -36,7 +36,13 @@
       "settle": 2500
     },
     {
-      "goto": "/admin/shifts/01a27784-d9a3-7c36-bf9b-d8f0e7ad5ae1"
+      "goto": "/admin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "location.href = document.querySelectorAll('a[href^=\"/admin/shifts/\"]')[0].getAttribute('href')"
     },
     {
       "wait": 1500
@@ -61,7 +67,13 @@
       "settle": 2500
     },
     {
-      "goto": "/admin/shifts/01a27784-d9a4-7693-b479-5ab5232091e7"
+      "goto": "/admin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "location.href = document.querySelectorAll('a[href^=\"/admin/shifts/\"]')[1].getAttribute('href')"
     },
     {
       "wait": 1500
