@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4142",
-  "out": "/Users/cmather/elements/projects/demos/_shots/volunteer-signup",
-  "debugPort": 9442,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -11,7 +10,7 @@
     },
     {
       "type": "input[name=email]",
-      "text": "coordinator@rostergrove.org"
+      "text": "coordinator@example.com"
     },
     {
       "type": "input[name=password]",

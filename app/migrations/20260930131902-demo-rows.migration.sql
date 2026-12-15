@@ -2,7 +2,7 @@
 -- shifts with hours served, and two weeks of upcoming shifts with signups.
 
 insert into users (name, email, phone, role, passwordHash) values
-  ('Dana Whitfield', 'coordinator@rostergrove.org', '3125550100', 'coordinator', crypt('coordinator', gen_salt('bf', 8)));
+  ('Dana Whitfield', 'coordinator@example.com', '3125550100', 'coordinator', crypt('coordinator', gen_salt('bf', 8)));
 
 insert into users (name, email, phone, passwordHash)
 select v.name, v.email, v.phone, crypt('volunteer', gen_salt('bf', 8))

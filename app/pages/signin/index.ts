@@ -11,7 +11,7 @@ export default function route(req: Request, res: Response) {
   // The seeded accounts, so a visitor can sign in without signing up.
   let demoLogins = db.query<DemoLogin>`
     select name, email, role from users
-    where email = 'coordinator@rostergrove.org' or email like '%@example.org'
+    where email = 'coordinator@example.com' or email like '%@example.org'
     order by role desc, name
   `.all();
 
