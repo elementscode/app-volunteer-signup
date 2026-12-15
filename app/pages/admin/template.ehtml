@@ -93,7 +93,7 @@ function needLabel(row: Row): string {
   private ui: Ui = newUi(),
 )>
   <head>
-    <title>Shifts · Rostergrove coordinator</title>
+    <title>Shifts · Volunteer Signup coordinator</title>
     <meta name="description" content="Upcoming shifts and who is on them.">
   </head>
   <body>

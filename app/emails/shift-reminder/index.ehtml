@@ -18,6 +18,6 @@ import "./style.css";
 
     <p>Please arrive five minutes early and check in with the coordinator. Closed-toe shoes, please.</p>
     <p>Can't make it? <a href="/">Drop the shift</a> so someone on the waitlist can take your spot.</p>
-    <p class="muted">Thank you. Rostergrove</p>
+    <p class="muted">Thank you. Volunteer Signup</p>
   </body>
 </html>

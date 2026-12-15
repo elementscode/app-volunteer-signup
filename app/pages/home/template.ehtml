@@ -135,7 +135,7 @@ function onLeave(ui: Ui, shift: Shift, signup: Signup) {
   private ui: Ui = newUi(),
 )>
   <head>
-    <title>Shifts · Rostergrove</title>
+    <title>Shifts · Volunteer Signup</title>
     <meta name="description" content="Upcoming volunteer shifts at the Grove Street Food Bank.">
   </head>
   <body>

@@ -47,7 +47,7 @@ function useDemo(form: SigninForm, login: DemoLogin) {
   private form: SigninForm = { email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Sign in · Rostergrove</title>
+    <title>Sign in · Volunteer Signup</title>
     <meta name="description" content="Sign in to pick up volunteer shifts at the Grove Street Food Bank.">
   </head>
   <body>

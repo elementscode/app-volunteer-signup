@@ -49,7 +49,7 @@ function onSubmit(form: FormState) {
   },
 )>
   <head>
-    <title>Sign up · Rostergrove</title>
+    <title>Sign up · Volunteer Signup</title>
     <meta name="description" content="Sign up to volunteer at the Grove Street Food Bank.">
   </head>
   <body>

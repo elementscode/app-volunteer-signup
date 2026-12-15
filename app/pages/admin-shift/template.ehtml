@@ -82,7 +82,7 @@ function onCancel(ui: Ui, shift: Shift) {
   private ui: Ui = newUi(),
 )>
   <head>
-    <title>{KIND_LABELS[shift.kind]} · {formatDay(shift.startsAt)} · Rostergrove</title>
+    <title>{KIND_LABELS[shift.kind]} · {formatDay(shift.startsAt)} · Volunteer Signup</title>
     <meta name="description" content="Shift roster and check-in.">
   </head>
   <body>

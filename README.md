@@ -1,89 +1,33 @@
-![Volunteer shift signup with waitlists, built by Claude Code on Elements: the coordinator's two-week schedule with full shifts, waitlists and short-staffed shifts highlighted.](https://elements.dev/demos/01a0f414-f68d-7b61-a239-9af19d397d92/poster?v=ed1666d09742)
+![Volunteer Signup: The coordinator's schedule of upcoming shifts, with a count of short-staffed shifts, open spots and volunteers.](.github/volunteer-signup.png)
 
-# Build your own volunteer signup app
+# Volunteer Signup
 
-This repo is a finished volunteer signup app, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source volunteer signup app for a food bank or other nonprofit, with weekly shifts, waitlists, day-before reminders and an hours export. Use the volunteer signup app as it is, or ask an AI agent such as Claude Code for each change your organization needs.
 
-Volunteers pick up shifts with live spots left, waitlists and day-before reminders; coordinators set weekly shifts, check people in and export hours. The [demo page](https://elements.dev/demos/01a0f414-f68d-7b61-a239-9af19d397d92) has the prompt that built this app. The source is MIT licensed.
+**[Run the volunteer signup app on your machine](https://elements.dev/apps/volunteer-signup)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Shift signup.** A volunteer sees the upcoming shifts grouped by day, filters them by type and joins one with a click.
+- **Waitlists.** A volunteer who joins a full shift goes on its waitlist. When a confirmed volunteer leaves, the first person waiting takes the spot.
+- **Day-before reminders.** An hourly job emails each confirmed volunteer the day before the shift, once per signup.
+- **Coordinator schedule.** The coordinator sees the next two weeks of shifts with how full each one is, and can show only the shifts that need more volunteers.
+- **Weekly shifts.** The coordinator creates a shift, or repeats it every week for up to 26 weeks, and can cancel a shift.
+- **Check-in and hours.** On the day of a shift the coordinator checks in each volunteer who arrives. The coordinator exports the checked-in hours per volunteer as a CSV file.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the volunteer signup app with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=rostergrove&scaffold=demo-rostergrove" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This volunteer signup app is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Shifts, signups and rosters update on the coordinator's schedule and the volunteers' pages when anyone joins or leaves a shift.
+- **Sign-in and sessions.** Volunteer and coordinator accounts, with volunteers able to sign themselves up and coordinator pages closed to everyone else.
+- **Jobs and cron.** A cron schedule runs the reminder job every hour.
+- **Email.** The shift reminder email sent the day before a shift.
+- **RPC functions.** The browser calls server functions to join and leave a shift, check in a volunteer, create shifts and cancel a shift.
+- **Migrations.** SQL files define the tables and the sample data, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=rostergrove&scaffold=demo-rostergrove" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create rostergrove -scaffold=elementscode/demo-rostergrove
-cd rostergrove
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-rostergrove -scaffold=elementscode/demo-rostergrove
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Rostergrove needed shifts with spots that count down as volunteers sign up, waitlists that move people up, day-before reminders, check-in and an hours report for the coordinator. Each of those is a part of Elements, so the agent spent its 18 minutes on the food bank's roster itself.
-
-- **Live spots and rosters.** Shifts, signups and the coordinator's roster are LiveTables. Spots left change the moment someone signs up, and the roster fills in and checks off as people arrive.
-
-- **Waitlists that move people up.** Signing up locks the shift first, so the last spot goes to exactly one volunteer and a full shift puts the next one on the waitlist. When someone with a spot leaves, whoever has waited longest is confirmed.
-
-- **Day-before reminders.** A one-line cron schedule runs a job every hour that emails each confirmed volunteer the day before their shift, in the food bank's time zone, and marks each one as sent.
-
-- **Weekly shifts and hours.** A coordinator adds a shift once or every week for a set number of weeks, and downloads each volunteer's checked-in hours for the year as a CSV.
-
-- **Server calls as function calls.** Signing up, leaving, check-in and cancelling a shift call server functions straight from the page with `@rpc`.
-
-- **Data and roles from SQL.** Migrations define the roster and seed one coordinator, fifteen volunteers, sixteen weeks of past shifts with hours served and two weeks of upcoming shifts with signups. Sessions and roles give coordinators check-in and the admin pages.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

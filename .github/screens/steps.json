@@ -1,0 +1,74 @@
+{
+  "base": "http://localhost:4142",
+  "out": "/Users/cmather/elements/projects/demos/_shots/volunteer-signup",
+  "debugPort": 9442,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "coordinator@rostergrove.org"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "coordinator"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/admin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "schedule",
+      "settle": 2500
+    },
+    {
+      "goto": "/admin/shifts/01a27784-d9a3-7c36-bf9b-d8f0e7ad5ae1"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "check-in"
+    },
+    {
+      "goto": "/admin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Short only').click()"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "shot": "short-staffed",
+      "settle": 2500
+    },
+    {
+      "goto": "/admin/shifts/01a27784-d9a4-7693-b479-5ab5232091e7"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "delivery"
+    }
+  ]
+}

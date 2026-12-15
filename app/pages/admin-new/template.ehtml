@@ -96,7 +96,7 @@ function onSubmit(form: FormState) {
 
 <html lang="en" class="page-admin-new" (userName: string, tomorrow: string, private form: FormState = newForm(tomorrow))>
   <head>
-    <title>New shift · Rostergrove coordinator</title>
+    <title>New shift · Volunteer Signup coordinator</title>
     <meta name="description" content="Create a volunteer shift.">
   </head>
   <body>

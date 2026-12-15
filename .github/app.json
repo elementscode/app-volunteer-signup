@@ -1,0 +1,86 @@
+{
+  "app": "rostergrove",
+  "slug": "volunteer-signup",
+  "name": "Volunteer Signup",
+  "kind": "volunteer signup app",
+  "lede": "An open source volunteer signup app for a food bank or other nonprofit, with weekly shifts, waitlists, day-before reminders and an hours export. You customize the volunteer signup app with your AI agent as your organization's needs change.",
+  "features": [
+    {
+      "title": "Shift signup",
+      "text": "A volunteer sees the upcoming shifts grouped by day, filters them by type and joins one with a click."
+    },
+    {
+      "title": "Waitlists",
+      "text": "A volunteer who joins a full shift goes on its waitlist. When a confirmed volunteer leaves, the first person waiting takes the spot."
+    },
+    {
+      "title": "Day-before reminders",
+      "text": "An hourly job emails each confirmed volunteer the day before the shift, once per signup."
+    },
+    {
+      "title": "Coordinator schedule",
+      "text": "The coordinator sees the next two weeks of shifts with how full each one is, and can show only the shifts that need more volunteers."
+    },
+    {
+      "title": "Weekly shifts",
+      "text": "The coordinator creates a shift, or repeats it every week for up to 26 weeks, and can cancel a shift."
+    },
+    {
+      "title": "Check-in and hours",
+      "text": "On the day of a shift the coordinator checks in each volunteer who arrives. The coordinator exports the checked-in hours per volunteer as a CSV file."
+    }
+  ],
+  "shots": [
+    {
+      "key": "schedule",
+      "label": "Schedule",
+      "text": "The coordinator's schedule of upcoming shifts, with a count of short-staffed shifts, open spots and volunteers."
+    },
+    {
+      "key": "check-in",
+      "label": "Check-in",
+      "text": "A shift's roster on the day it happens, with a checkbox that marks each volunteer as arrived."
+    },
+    {
+      "key": "short-staffed",
+      "label": "Short staffed",
+      "text": "The schedule filtered to the shifts that still need volunteers, each with its open spots and time left."
+    },
+    {
+      "key": "delivery",
+      "label": "Waitlist",
+      "text": "A full shift with its roster, its waitlist and the buttons to remove a volunteer or cancel the shift."
+    }
+  ],
+  "requests": [
+    "Text each volunteer a reminder two hours before the shift, as well as emailing the day before.",
+    "Let a volunteer sign up a friend for the same shift, and show both names on the roster.",
+    "Email the coordinator every morning with the shifts that still need volunteers in the next three days."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Shifts, signups and rosters update on the coordinator's schedule and the volunteers' pages when anyone joins or leaves a shift."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Volunteer and coordinator accounts, with volunteers able to sign themselves up and coordinator pages closed to everyone else."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A cron schedule runs the reminder job every hour."
+    },
+    {
+      "title": "Email",
+      "text": "The shift reminder email sent the day before a shift."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions to join and leave a shift, check in a volunteer, create shifts and cancel a shift."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample data, and the build applies each file."
+    }
+  ]
+}
